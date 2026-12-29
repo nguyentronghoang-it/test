@@ -368,7 +368,7 @@ const IMG = {
 document.querySelectorAll('[data-img]').forEach(el => { el.src = IMG[el.dataset.img]; });
 const IS_APP = document.documentElement.classList.contains('m');
 // Deeplink Màn Healthpass: điền khi được cấp (app: deeplink trong app; web: link web/onelink).
-const CTA_URL = { app: 'https://viettelmoney.go.link/action/vds_mini_app/miniAppKey=01KWC0E5REF66BFN0ZH5YEYY5Q&themeConfig.toolbarMode=hidden&themeConfig.statusBarMode=transparent&navStyle.hidden=true&urlParameters.p=HealthPass', web: 'https://viettelmoney.go.link/action/vds_mini_app/miniAppKey=01KWC0E5REF66BFN0ZH5YEYY5Q&themeConfig.toolbarMode=hidden&themeConfig.statusBarMode=transparent&navStyle.hidden=true&urlParameters.p=HealthPass' };
+const CTA_URL = { app: 'https://viettelmoney.go.link/action/vds_mini_app/miniAppKey=01KZDX98S9GBG54W05NANFAHB0&themeConfig.toolbarMode=hidden&themeConfig.statusBarMode=transparent&urlParameters.p=HealthPass', web: 'https://viettelmoney.go.link/action/vds_mini_app/miniAppKey=01KZDX98S9GBG54W05NANFAHB0&themeConfig.toolbarMode=hidden&themeConfig.statusBarMode=transparent&urlParameters.p=HealthPass'};
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const pick = a => a[Math.floor(Math.random() * a.length)];
