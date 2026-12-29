@@ -2,6 +2,31 @@
 <html lang="vi" class="m">
 <head>
 <meta charset="utf-8">
+<!-- DEBUG vConsole: chỉ dùng cho bản test, MUST xoá trước khi đưa lên production -->
+<script src="https://unpkg.com/vconsole@3.15.1/dist/vconsole.min.js"></script>
+<script>
+  (function () {
+    try { window.vConsole = new window.VConsole(); } catch (e) { /* không tải được vConsole */ }
+    var tag = '[CTA-DEBUG]';
+    console.log(tag, 'userAgent', navigator.userAgent);
+    console.log(tag, 'href', location.href);
+    window.addEventListener('error', function (e) { console.error(tag, 'window.error', e.message, e.filename, e.lineno); });
+    window.addEventListener('unhandledrejection', function (e) { console.error(tag, 'unhandledrejection', String(e.reason)); });
+    document.addEventListener('visibilitychange', function () { console.log(tag, 'visibilitychange', document.visibilityState); });
+    window.addEventListener('pagehide', function () { console.log(tag, 'pagehide'); });
+    window.addEventListener('blur', function () { console.log(tag, 'window.blur'); });
+    window.addEventListener('focus', function () { console.log(tag, 'window.focus'); });
+    document.addEventListener('DOMContentLoaded', function () {
+      var a = document.getElementById('useBtn');
+      if (!a) { console.warn(tag, 'không thấy nút useBtn'); return; }
+      console.log(tag, 'CTA sau setup', { href: a.getAttribute('href'), target: a.getAttribute('target'), rel: a.getAttribute('rel'), disabled: a.getAttribute('aria-disabled') });
+      a.addEventListener('click', function (e) {
+        console.log(tag, 'CTA click', { href: a.href, target: a.target, defaultPrevented: e.defaultPrevented, time: new Date().toISOString() });
+        setTimeout(function () { console.log(tag, 'sau click 1.5s, visibility', document.visibilityState, 'hasFocus', document.hasFocus()); }, 1500);
+      });
+    });
+  })();
+</script>
 <!-- Google Analytics GA4 (dùng chung property: mọi event phải mang game_id / build_target / build_version) -->
 <script>
   window.GA4_COMMON = {"game_id":"giu_nhip_healthpass","build_target":"inapp","build_version":"giu_nhip_healthpass_v1"};
@@ -343,7 +368,7 @@ const IMG = {
 document.querySelectorAll('[data-img]').forEach(el => { el.src = IMG[el.dataset.img]; });
 const IS_APP = document.documentElement.classList.contains('m');
 // Deeplink Màn Healthpass: điền khi được cấp (app: deeplink trong app; web: link web/onelink).
-const CTA_URL = { app: 'https://viettelmoney.go.link/action/vds_mini_app/miniAppKey=01KZDX98S9GBG54W05NANFAHB0&themeConfig.toolbarMode=hidden&themeConfig.statusBarMode=transparent&navStyle.hidden=true&urlParameters.p=HealthPass', web: 'viettelpay://action/vds_mini_app/miniAppKey=01KZDX98S9GBG54W05NANFAHB0&themeConfig.toolbarMode=hidden&themeConfig.statusBarMode=transparent&navStyle.hidden=false&urlParameters.p=HealthPass' };
+const CTA_URL = { app: 'viettelpay://action/vds_mini_app/miniAppKey=01KZDX98S9GBG54W05NANFAHB0&themeConfig.toolbarMode=hidden&themeConfig.statusBarMode=transparent&navStyle.hidden=false&urlParameters.p=HealthPass', web: 'viettelpay://action/vds_mini_app/miniAppKey=01KZDX98S9GBG54W05NANFAHB0&themeConfig.toolbarMode=hidden&themeConfig.statusBarMode=transparent&navStyle.hidden=false&urlParameters.p=HealthPass' };
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const pick = a => a[Math.floor(Math.random() * a.length)];
