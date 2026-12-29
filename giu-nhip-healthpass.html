@@ -404,7 +404,7 @@ function ga4Start(ben) {
 function setupCta() {
   const a = $('useBtn'), url = IS_APP ? CTA_URL.app : CTA_URL.web;
   a.addEventListener('click', () => track('cta_click', { cta_id: a.dataset.ctaId, cta_ready: a.hasAttribute('href') ? 1 : 0, attempt: ga4.attempt, transport_type: 'beacon' }));
-  if (url) { a.href = url; a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); a.removeAttribute('aria-disabled'); }
+  if (url) { a.href = url; a.removeAttribute('target'); a.removeAttribute('rel'); a.removeAttribute('aria-disabled'); }
   else { a.setAttribute('aria-disabled', 'true'); a.removeAttribute('href'); }
 }
 function setupFullscreen() {
