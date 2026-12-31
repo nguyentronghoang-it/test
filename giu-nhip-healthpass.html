@@ -333,7 +333,7 @@ details.more ul{color:#5f2a0e}
             </div>
           </div>
           <p class="offerTerms">Mức phí áp dụng cho người 18–30 tuổi, chọn hạn mức thấp nhất, đồng chi trả 70/30.</p>
-          <a class="btn vmBtn" id="useBtn" data-cta-id="learn_healthpass" href="#" target="_blank" rel="noopener">Tìm hiểu ngay ›</a>
+          <a class="btn vmBtn" id="useBtn" data-cta-id="learn_healthpass" href="#">Tìm hiểu ngay ›</a>
 
           <details class="more">
             <summary>Quyền lợi Healthpass bạn tự chọn</summary>
@@ -368,7 +368,7 @@ const IMG = {
 document.querySelectorAll('[data-img]').forEach(el => { el.src = IMG[el.dataset.img]; });
 const IS_APP = document.documentElement.classList.contains('m');
 // Deeplink Màn Healthpass: điền khi được cấp (app: deeplink trong app; web: link web/onelink).
-const CTA_URL = { app: 'viettelpay://action/c=BAOHIEMSO_V2&t=MINIAPP_1', web: 'https://viettelmoney.go.link/action/vds_mini_app/miniAppKey=01KZDX98S9GBG54W05NANFAHB0&themeConfig.toolbarMode=hidden&themeConfig.statusBarMode=transparent&navStyle.hidden=true&urlParameters.p=HealthPass'};
+const CTA_URL = { app: 'viettelpay://action/vds_mini_app/miniAppKey=01KZDX98S9GBG54W05NANFAHB0&themeConfig.toolbarMode=hidden&themeConfig.statusBarMode=transparent&navStyle.hidden=false&urlParameters.p=HealthPass', web: 'viettelpay://action/vds_mini_app/miniAppKey=01KZDX98S9GBG54W05NANFAHB0&themeConfig.toolbarMode=hidden&themeConfig.statusBarMode=transparent&navStyle.hidden=false&urlParameters.p=HealthPass' };
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -403,7 +403,14 @@ function ga4Start(ben) {
 }
 function setupCta() {
   const a = $('useBtn'), url = IS_APP ? CTA_URL.app : CTA_URL.web;
-  a.addEventListener('click', () => track('cta_click', { cta_id: a.dataset.ctaId, cta_ready: a.hasAttribute('href') ? 1 : 0, attempt: ga4.attempt, transport_type: 'beacon' }));
+  a.addEventListener('click', (e) => {
+    track('cta_click', { cta_id: a.dataset.ctaId, cta_ready: a.hasAttribute('href') ? 1 : 0, attempt: ga4.attempt, transport_type: 'beacon' });
+    if (!url) return;
+    // Webview trong app VTM bỏ qua liên kết mở cửa sổ mới (target=_blank) với scheme viettelpay://,
+    // nên phải điều hướng ngay trên cửa sổ hiện tại để app bắt được deeplink.
+    e.preventDefault();
+    window.location.href = url;
+  });
   if (url) { a.href = url; a.removeAttribute('target'); a.removeAttribute('rel'); a.removeAttribute('aria-disabled'); }
   else { a.setAttribute('aria-disabled', 'true'); a.removeAttribute('href'); }
 }
